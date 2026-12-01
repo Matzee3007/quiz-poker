@@ -33,7 +33,7 @@
     // Schützt das Tageslimit des kostenlosen Tarifs vor Skripten, siehe Projektvision.
     "RAEUME_PRO_STUNDE": "30",
     // Lokal überschreibt .dev.vars diese Adresse. BETTER_AUTH_SECRET ist ein Geheimnis und steht deshalb nicht hier.
-    "BETTER_AUTH_URL": "https://quiz-poker.quiz-poker.workers.dev",
+    "BETTER_AUTH_URL": "https://quiz-poker.matzee3007.workers.dev",
   },
   "assets": {
     // Unbekannte Pfade liefern index.html, die Oberfläche kümmert sich um sie.

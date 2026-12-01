@@ -40,8 +40,12 @@ vermutlich nicht, Rechenzeit lässt sich also nur im echten Betrieb prüfen.
 
 ## Adresse
 
-`https://quiz-poker.quiz-poker.workers.dev`: vorne der Name des Workers aus `wrangler.jsonc`, dahinter die Subdomain des Kontos.
+`https://quiz-poker.matzee3007.workers.dev`: vorne der Name des Workers aus `wrangler.jsonc`, dahinter die Subdomain des Kontos.
 Das erste `npm run deploy` hat die Subdomain angelegt, ändern lässt sie sich im Dashboard unter Workers, Subdomain.
+Am 2026-12-01 von `quiz-poker` in `matzee3007` umbenannt, weil sie für alle Projekte im Konto gilt. Danach antwortet die
+alte Adresse nicht mehr. Gleich danach müssen `BETTER_AUTH_URL` in `wrangler.jsonc` und `ADRESSE` in
+`scripts/datenbank.ts` angepasst und neu deployt werden, sonst lehnt der Worker Anfragen ab bzw. die Skripte drucken
+tote Links.
 
 ## Grenze für neue Spielräume
 
@@ -62,7 +66,7 @@ Rate-Limiting-Binding von Cloudflare nutzen wir nicht: Die Doku bestätigt es ni
 - Wo: Abruf von `/api/health` unter der neuen Adresse, unmittelbar nach dem ersten `npm run deploy`.
 - Ursache: nicht endgültig geklärt. Die `workers.dev`-Subdomain war gerade erst angelegt, `wrangler` meldet dazu „It may take a few minutes for DNS records to update“.
 - Lösung: warten, nach rund 3 Minuten kam die Antwort.
-- Prüfen: `/usr/bin/curl -sS 'https://quiz-poker.quiz-poker.workers.dev/api/health'` liefert `{"status":"ok"}`.
+- Prüfen: `/usr/bin/curl -sS 'https://quiz-poker.matzee3007.workers.dev/api/health'` liefert `{"status":"ok"}`.
 
 ## Analytics
 
