@@ -73,6 +73,13 @@ roten Workflow.
 Eine `LICENSE` mit MIT-Lizenz im Wurzelordner anlegen, als Rechteinhaber `Matzee3007` (kein Klarname, Entscheidung im
 GitHub-Profil), dazu in der README einen kurzen Abschnitt „Lizenz“. Eigener kleiner PR.
 
+**Aus dem Ecosystem (2026-12-01): KI-Idee „Fragen-Workflow“** (aus einer Stellenanzeige als Lernkarte, Begriffe im
+[KI-Kompass](https://claude.ai/artifact/3bW7k5dqcdV2GaVUJp6izD)). Die KI schlägt im Editor Fragen zu einem Thema vor, ein zweiter Schritt prüft sie (Fakten,
+Schwierigkeit, Format), der Quizmaster gibt jede einzeln frei. Neue Fragen werden per Vektorsuche gegen die Sammlung auf
+Doppelte geprüft, z. B. mit Cloudflare Vectorize. Lernziele: Workflow statt Agent, Human-in-the-Loop, Guardrails,
+Embeddings, Vektordatenbank, Metadatenfilter. Die Seite ist öffentlich: Kosten- und Ratenlimit, Kennzeichnung
+„KI-generiert“ (siehe [[KI-Wissen - Auswertung]]). Nur eine Idee: erst fragen, ob sie in Phase 4 passt, dann `/grill-with-docs`.
+
 ## Passende Skills
 
 - `plan-schreiben`: Feinschliff nach dem Spieleabend planen
