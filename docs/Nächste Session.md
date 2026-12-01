@@ -24,6 +24,13 @@ Stand vom 2026-11-17. Gehört zu [[projects/quiz-poker/docs/Projektvision|Projek
    claude
    ```
 
+## Wartet auf dich
+
+- [ ] Alte Einladungs- und Passwort-Links neu verschicken (blockiert: nichts). Seit 2026-12-01 läuft quiz-poker unter
+  `https://quiz-poker.matzee3007.workers.dev` (PR #39), Links auf `quiz-poker.quiz-poker.workers.dev` sind tot.
+  - Befehl im eigenen Terminal, je Person: `npm run einladung` bzw. `npm run passwort-link`
+  - Erwartet: Der gedruckte Link beginnt mit `https://quiz-poker.matzee3007.workers.dev`
+
 ## Womit es weitergeht
 
 **Phase 4 – Spieleabend läuft.** Erledigt sind die Absicherung des Betriebs (PR #31,
