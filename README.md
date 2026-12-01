@@ -3,7 +3,7 @@
 Online-Quiz im Browser für Spieleabende in der Freundesrunde: Alle setzen Pokerchips auf ihr Wissen, bevor die Frage
 kommt. Richtig bringt den Einsatz dazu, falsch kostet ihn. Am Ende gewinnt, wer die meisten Chips hat.
 
-**Live:** https://quiz-poker.quiz-poker.workers.dev (Beispiel-Quiz ohne Anmeldung spielbar)
+**Live:** https://quiz-poker.matzee3007.workers.dev (Beispiel-Quiz ohne Anmeldung spielbar)
 
 ![Startseite von Quiz-Poker](docs/bilder/start.png)
 

@@ -72,7 +72,7 @@ Plattform, Benutzerkonten für Spieler, Echtgeld (Chips sind reine Spielpunkte).
 - **Grenzen:** Namen höchstens 20, Antworten höchstens 200 Zeichen. Höchstens 30 neue Spielräume pro Stunde, damit ein Skript nicht das
   Tageslimit aufbraucht. Laufende Partien sind davon nicht betroffen. Beitritte und Aktionen in einem Raum sind nicht begrenzt.
 - **Beispiel-Quiz:** 3 Kategorien mit je 3 Runden, selbst formulierte Fragen.
-- **Veröffentlichen:** per Hand mit `npm run deploy` auf der Adresse `https://quiz-poker.quiz-poker.workers.dev`.
+- **Veröffentlichen:** per Hand mit `npm run deploy` auf der Adresse `https://quiz-poker.matzee3007.workers.dev`.
 
 ## Quiz-Sammlung
 
