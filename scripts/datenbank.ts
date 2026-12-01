@@ -15,7 +15,7 @@ if (unbekannt.length > 0) {
 
 export const ADRESSE = lokal
   ? "http://localhost:5173"
-  : "https://quiz-poker.quiz-poker.workers.dev";
+  : "https://quiz-poker.matzee3007.workers.dev";
 
 /** Führt SQL auf der echten Datenbank aus, mit --lokal auf der lokalen. */
 export function sqlAusfuehren(sql: string): void {
