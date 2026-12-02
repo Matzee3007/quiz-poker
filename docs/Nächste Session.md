@@ -59,7 +59,6 @@ Offene Hinweise:
 
 Restpunkte als Vorschläge:
 
-- **`checks.sh` anlegen** (aus dem Ecosystem, 2026-11-17, dort ADR 0024): alle Prüfbefehle aus „Befehle“ der `CLAUDE.md` in eine `checks.sh` im Wurzelordner (Vorlage: `~/claude-ecosystem/vorlagen/projekt/checks.sh`), einmal auf `main` grün laufen lassen und „Vor jedem Commit“ in der `CLAUDE.md` auf `bash checks.sh` umstellen. Ab dann läuft sie vor jedem `/code-review`. Kleiner eigener PR vor der nächsten Aufgabe; hat das Projekt noch keine Prüfbefehle, entfällt der Punkt.
 - Ungeprüft: Was sehen Spieler, wenn mitten im Spiel eine Grenze des kostenlosen Tarifs erreicht ist? Ein Wiederherstellen
   aus D1 einmal proben (aus [[Engineering for Vibe Coders - Auswertung]]).
 - Test, dass ein Spieler vor der Auflösung keine Lösung über den WebSocket bekommt. Der Handy-Test prüft das nur an
@@ -86,6 +85,20 @@ Schwierigkeit, Format), der Quizmaster gibt jede einzeln frei. Neue Fragen werde
 Doppelte geprüft, z. B. mit Cloudflare Vectorize. Lernziele: Workflow statt Agent, Human-in-the-Loop, Guardrails,
 Embeddings, Vektordatenbank, Metadatenfilter. Die Seite ist öffentlich: Kosten- und Ratenlimit, Kennzeichnung
 „KI-generiert“ (siehe [[KI-Wissen - Auswertung]]). Nur eine Idee: erst fragen, ob sie in Phase 4 passt, dann `/grill-with-docs`.
+
+### Aus dem Ecosystem (2026-12-02): Stack-Pakete und `checks.sh`
+
+Eigener kleiner PR, gern vor dem nächsten Schritt der Phase ([[0032-stack-pakete-als-lokaler-marktplatz|ADR 0032]], Plan [[docs/plaene/2026-12-02-stack-pakete|Stack-Pakete]]).
+
+- [ ] In `.claude/settings.json` die Pakete einschalten (Block `enabledPlugins` anlegen oder ergänzen):
+
+  ```json
+  "enabledPlugins": {
+    "web-ts@ecosystem-stacks": true
+  }
+  ```
+- [ ] `checks.sh` nachrüsten (Regel „Erst das Skript, dann die KI“): `~/claude-ecosystem/vorlagen/projekt/checks.sh` kopieren, den Platzhalter durch `npm run check` ersetzen, `bash checks.sh` muss mit `checks.sh: alles grün` enden. In `CLAUDE.md` unter „Befehle“ nennen; läuft in der CI ein eigener Prüfbefehl, dort ebenfalls `bash checks.sh` nehmen.
+- [ ] Prüfen: neue Session im Projekt starten, eine `.ts`- oder `.svelte`-Datei ändern lassen, die Statusmeldung „Prettier und ESLint prüfen die Datei …“ erscheint.
 
 ## Passende Skills
 
