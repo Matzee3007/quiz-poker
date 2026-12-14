@@ -1,0 +1,17 @@
+[plugins."blast-radius@claude-code-playground-mods"]
+enabled = false
+[plugins."replay-theater@claude-code-playground-mods"]
+enabled = false
+[plugins."session-wrapped@claude-code-mods"]
+enabled = false
+[plugins."swarm@claude-code-mods"]
+enabled = false
+
+[plugins."web-ts@ecosystem-stacks"]
+enabled = false
+[plugins."vercel@claude-plugins-official"]
+enabled = false
+[plugins."rust-analyzer-lsp@claude-plugins-official"]
+enabled = false
+[plugins."claude-code-setup@claude-plugins-official"]
+enabled = false
