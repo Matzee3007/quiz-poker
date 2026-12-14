@@ -1,7 +1,4 @@
 {
-  "enabledPlugins": {
-    "web-ts@ecosystem-stacks": true
-  },
   "permissions": {
     "deny": ["Read(./.env)", "Edit(./.env)"]
   }
