@@ -8,7 +8,7 @@ enabled = false
 enabled = false
 
 [plugins."web-ts@ecosystem-stacks"]
-enabled = true
+enabled = false
 [plugins."vercel@claude-plugins-official"]
 enabled = false
 [plugins."rust-analyzer-lsp@claude-plugins-official"]
