@@ -13,5 +13,3 @@ enabled = false
 enabled = false
 [plugins."rust-analyzer-lsp@claude-plugins-official"]
 enabled = false
-[plugins."claude-code-setup@claude-plugins-official"]
-enabled = false
