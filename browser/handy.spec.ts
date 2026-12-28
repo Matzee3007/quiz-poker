@@ -90,6 +90,10 @@ test("Startseite, Beitreten und Warten passen auf 375 px", async ({
   const eroeffnen = await start
     .getByRole("heading", { name: "Spielraum eröffnen" })
     .boundingBox();
+  const spielidee = await start
+    .getByRole("heading", { name: /Setze deine Chips/ })
+    .boundingBox();
+  expect(beitreten!.y).toBeLessThan(spielidee!.y);
   expect(beitreten!.y).toBeLessThan(eroeffnen!.y);
 });
 

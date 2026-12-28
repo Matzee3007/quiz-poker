@@ -249,6 +249,9 @@
     }
   }
 
+  const aufStartseite = $derived(
+    !kontoPfad && !quizId && !imEditor && (!raumcode || !token),
+  );
   const SCHRITTE = [
     ["einsatz", "Einsatz"],
     ["antworten", "Antwort"],
@@ -259,8 +262,23 @@
 
 <svelte:window onpopstate={zurueckImBrowser} />
 
-<header class="kopf">
-  <span class="logo">Quiz-Poker</span>
+<header class="kopf" class:pult-kopf={aufStartseite}>
+  <span class="logo"
+    >{#if aufStartseite}<span aria-hidden="true">♠</span>
+    {/if}Quiz-Poker</span
+  >
+  {#if aufStartseite}
+    <details class="spielregeln">
+      <summary>Spielregeln</summary>
+      <p>
+        Der Quiz-Master leitet die Partie und spielt selbst nicht mit. Alle
+        starten mit 100 Chips. Nach der Kategorie setzt du deine Chips. Erst
+        dann siehst du die Frage. Bei einer richtigen Antwort gewinnst du deinen
+        Einsatz dazu, bei einer falschen verlierst du ihn. Wer am Ende die
+        meisten Chips hat, gewinnt.
+      </p>
+    </details>
+  {/if}
   {#if imEditor}
     <span class="matt rest">Einmal-Quiz erstellen, ohne Konto</span>
   {/if}
@@ -295,7 +313,6 @@
         <button class="text" onclick={() => zu("/quizze")}>Meine Quizze</button>
         <button class="text" onclick={() => zu("/konto")}>Konto</button>
       {:else if !kontoLaedt}
-        <span>Spielen geht ohne Konto</span>
         <button class="text" onclick={() => zu("/anmelden")}>Anmelden</button>
       {/if}
     </div>
