@@ -376,3 +376,126 @@
     width: 100%;
   }
 }
+
+.spieler-runde .pult-tisch {
+  min-height: 62vmin;
+  padding-block: 4vmin;
+}
+
+.runden-inhalt {
+  width: min(100%, 1050px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.8vmin;
+  overflow-wrap: anywhere;
+}
+
+.runden-inhalt h1 {
+  font-size: clamp(36px, 6vmin, 66px);
+}
+
+.runden-inhalt .frage {
+  font-size: clamp(28px, 4.8vmin, 54px);
+}
+
+.runden-inhalt .gesetzt,
+.runden-inhalt strong {
+  color: var(--pult-gold);
+  font: 700 clamp(24px, 3.5vmin, 40px)/1.15 var(--pult-schrift);
+}
+
+.runden-inhalt .gesetzt {
+  font-size: clamp(32px, 5vmin, 54px);
+}
+
+.runden-inhalt .schnellwahl {
+  justify-content: center;
+  gap: 3.5vmin;
+  padding: 1vmin 0;
+}
+
+.pokerchip.alle {
+  --farbe: #272d2e;
+  --kante: #0e1010;
+  font-size: calc(var(--groesse) * 0.21);
+  padding: 0 calc(var(--groesse) * 0.15);
+}
+
+.pokerchip[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 5px #0b3e31,
+    0 0 0 8px #f4d695,
+    0 14px 21px #021b15;
+  transform: translateY(-4px);
+}
+
+.einsatz-wahl,
+.antwortfeld {
+  width: min(100%, 62vmin);
+  text-align: left;
+}
+
+.einsatz-wahl label,
+.vorschau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.einsatz-wahl input {
+  accent-color: var(--pult-gold);
+  cursor: pointer;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.vorschau {
+  justify-content: space-evenly;
+  gap: 10px;
+  font-size: clamp(15px, 1.9vmin, 22px);
+}
+
+.runden-inhalt > button {
+  max-width: 465px;
+  min-height: 48px;
+}
+
+.pult textarea {
+  padding: 12px;
+  height: clamp(70px, 10vmin, 110px);
+}
+
+@media (max-width: 900px) {
+  .runden-inhalt {
+    gap: 16px;
+  }
+
+  .runden-inhalt .schnellwahl {
+    gap: 12px;
+  }
+
+  .runden-inhalt .pokerchip {
+    --groesse: clamp(44px, 16vw, 72px);
+    min-height: 0;
+  }
+
+  .pokerchip[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 3px #0b3e31,
+      0 0 0 5px #f4d695,
+      0 10px 15px #021b15;
+  }
+
+  .pokerchip::before {
+    box-shadow: inset 0 0 0 1px #fff1d2;
+  }
+
+  .einsatz-wahl,
+  .antwortfeld {
+    width: min(100%, 520px);
+  }
+}

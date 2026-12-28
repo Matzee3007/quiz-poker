@@ -1173,30 +1173,6 @@ button.schalter {
     display: none;
   }
 
-  /* Hauptknopf ans Ende der Karte, er klebt beim Scrollen unten. */
-  .einsatz-reihe {
-    display: contents;
-  }
-
-  .spieler-runde .aktion {
-    order: 1;
-    position: sticky;
-    bottom: 0;
-    margin: 0 -16px -16px;
-    padding: 12px 16px;
-    background: var(--flaeche);
-    border-top: 1px solid var(--linie);
-  }
-
-  .schnellwahl {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1.5fr;
-  }
-
-  .schnellwahl > :last-child {
-    grid-column: 4;
-  }
-
   /* Größerer Griff und Trefferfläche für den Daumen. */
   input[type="range"] {
     appearance: none;
