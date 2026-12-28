@@ -12,6 +12,7 @@
   import Registrieren from "./ansichten/Registrieren.svelte";
   import RueckkehrHinweise from "./ansichten/RueckkehrHinweise.svelte";
   import Sammlung from "./ansichten/Sammlung.svelte";
+  import RanglisteLeiste from "./ansichten/RanglisteLeiste.svelte";
   import SpielerRunde from "./ansichten/SpielerRunde.svelte";
   import Start from "./ansichten/Start.svelte";
   import Warten from "./ansichten/Warten.svelte";
@@ -252,6 +253,12 @@
   const aufStartseite = $derived(
     !kontoPfad && !quizId && !imEditor && (!raumcode || !token),
   );
+  const spielerrunde = $derived(
+    verbindung?.ansicht?.rolle === "spieler" &&
+      ["einsatz", "antworten", "auswertung"].includes(verbindung.ansicht.phase)
+      ? verbindung.ansicht
+      : null,
+  );
   const SCHRITTE = [
     ["einsatz", "Einsatz"],
     ["antworten", "Antwort"],
@@ -262,9 +269,9 @@
 
 <svelte:window onpopstate={zurueckImBrowser} />
 
-<header class="kopf" class:pult-kopf={aufStartseite}>
+<header class="kopf" class:pult-kopf={aufStartseite || spielerrunde}>
   <span class="logo"
-    >{#if aufStartseite}<span aria-hidden="true">♠</span>
+    >{#if aufStartseite || spielerrunde}<span aria-hidden="true">♠</span>
     {/if}Quiz-Poker</span
   >
   {#if aufStartseite}
@@ -317,31 +324,36 @@
       {/if}
     </div>
   {/if}
-  {#if raumcode && token}
-    <span class="matt">Spielraum <strong>{raumcode}</strong></span>
-  {/if}
-  {#if verbindung?.ansicht?.kategorie}
-    <span class="matt">
-      Kategorie <strong>{verbindung.ansicht.kategorie}</strong> · Runde
-      <strong
-        >{verbindung.ansicht.rundeInKategorie} von {verbindung.ansicht
-          .rundenInKategorie}</strong
-      >
-    </span>
-  {/if}
-  {#if verbindung?.ansicht}
-    <div class="rest">
-      {#each SCHRITTE as [phase, name] (phase)}
-        <span class="schritt" class:an={verbindung.ansicht.phase === phase}
-          >{name}</span
+  {#if spielerrunde}
+    <span class="runde">Runde {spielerrunde.rundeNummer}</span>
+    <RanglisteLeiste ansicht={spielerrunde} />
+  {:else}
+    {#if raumcode && token}
+      <span class="matt">Spielraum <strong>{raumcode}</strong></span>
+    {/if}
+    {#if verbindung?.ansicht?.kategorie}
+      <span class="matt">
+        Kategorie <strong>{verbindung.ansicht.kategorie}</strong> · Runde
+        <strong
+          >{verbindung.ansicht.rundeInKategorie} von {verbindung.ansicht
+            .rundenInKategorie}</strong
         >
-      {/each}
-      <strong
-        >{verbindung.ansicht.rolle === "quiz-master"
-          ? "Quiz-Master"
-          : "Spieler"}</strong
-      >
-    </div>
+      </span>
+    {/if}
+    {#if verbindung?.ansicht}
+      <div class="rest">
+        {#each SCHRITTE as [phase, name] (phase)}
+          <span class="schritt" class:an={verbindung.ansicht.phase === phase}
+            >{name}</span
+          >
+        {/each}
+        <strong
+          >{verbindung.ansicht.rolle === "quiz-master"
+            ? "Quiz-Master"
+            : "Spieler"}</strong
+        >
+      </div>
+    {/if}
   {/if}
 </header>
 

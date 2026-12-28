@@ -2,8 +2,6 @@
   import type { Aktion } from "../protokoll";
   import { chipsNachRunde, mindesteinsatzFuer } from "../regeln/chips";
   import type { SpielerAnsicht } from "../regeln/ansicht";
-  import Rangliste from "./Rangliste.svelte";
-  import RanglisteLeiste from "./RanglisteLeiste.svelte";
 
   interface Props {
     ansicht: SpielerAnsicht;
@@ -31,8 +29,6 @@
     [10, 25, 50].filter((wert) => wert >= minimum && wert <= chips),
   );
 </script>
-
-<RanglisteLeiste spieler={ansicht.spieler} ichId={ansicht.ichId} />
 
 <main class="pult spieler-runde">
   <section class="pult-tisch">
@@ -144,5 +140,9 @@
       {/if}
     </div>
   </section>
-  <Rangliste spieler={ansicht.spieler} ichId={ansicht.ichId} />
+  {#if ansicht.phase === "einsatz" && spieltMit && !bestaetigt}
+    <p class="einsatz-hinweis">
+      Du kannst deinen Einsatz ändern, bis die Frage erscheint.
+    </p>
+  {/if}
 </main>

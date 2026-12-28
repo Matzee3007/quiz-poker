@@ -382,6 +382,13 @@
   padding-block: 4vmin;
 }
 
+.einsatz-hinweis {
+  margin-top: 5vmin;
+  text-align: center;
+  color: #dce5e1;
+  font-size: clamp(15px, 1.9vmin, 22px);
+}
+
 .runden-inhalt {
   width: min(100%, 1050px);
   display: flex;
@@ -411,6 +418,8 @@
 }
 
 .runden-inhalt .schnellwahl {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 3.5vmin;
   padding: 1vmin 0;
@@ -479,7 +488,7 @@
   }
 
   .runden-inhalt .pokerchip {
-    --groesse: clamp(44px, 16vw, 72px);
+    --groesse: clamp(44px, 15vw, 72px);
     min-height: 0;
   }
 
@@ -497,5 +506,116 @@
   .einsatz-wahl,
   .antwortfeld {
     width: min(100%, 520px);
+  }
+}
+
+.rang-leiste {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--pult-abstand);
+}
+
+.rang-leiste strong {
+  color: var(--pult-gold);
+  font: 700 clamp(22px, 3.2vmin, 36px)/1.1 var(--pult-schrift);
+}
+
+@media (min-width: 901px) {
+  .pult-kopf .runde {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.rang-leiste button {
+  background: #282f2e;
+  border-color: #73837c;
+  font-size: clamp(16px, 1.9vmin, 22px);
+}
+
+.rang-leiste button span {
+  color: var(--pult-gold);
+  margin-right: 0.6em;
+}
+
+.rang-dialog {
+  width: min(580px, 92vw);
+  max-height: 88dvh;
+  background: linear-gradient(125deg, #24312c, #181e1d);
+  border: 1px solid #71867c;
+  border-radius: 12px;
+  padding: clamp(16px, 2.5vmin, 28px);
+  color: var(--pult-text);
+}
+
+.rang-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rang-dialog::backdrop {
+  background: #080b0cd9;
+}
+
+.rang-dialog .karte {
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rang-dialog h2 {
+  font: 700 32px/1.1 var(--pult-schrift);
+  margin-bottom: 12px;
+}
+
+.rang-dialog .rangliste-zeile {
+  padding: 8px;
+  border-color: #49564f;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.rang-dialog .rangliste-zeile > :last-child {
+  flex: none;
+  font: 700 21px/1.1 var(--pult-schrift);
+}
+
+.rang-dialog .ich {
+  background: #0e4838;
+  border: 1px solid #629382;
+  border-radius: 4px;
+  color: var(--pult-gold);
+}
+
+.rang-dialog small {
+  display: block;
+  font-size: 15px;
+  color: #c0cdc9;
+}
+
+.rang-dialog button {
+  flex: none;
+  min-height: 48px;
+}
+
+@media (max-width: 900px) {
+  .rang-leiste {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .rang-leiste button {
+    padding: 8px;
+    font-size: 15px;
+  }
+
+  .pult-kopf .runde {
+    margin-left: auto;
   }
 }

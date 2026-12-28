@@ -341,12 +341,6 @@ th.zahl {
   line-height: 1.1;
 }
 
-.schnellwahl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .podest {
   display: flex;
   gap: 16px;
@@ -1013,11 +1007,6 @@ button.schalter {
   margin-top: 6px;
 }
 
-/* Ranglisten-Leiste der Spieler: nur auf dem Handy, siehe unten. */
-.rang-leiste-rahmen {
-  display: none;
-}
-
 /* Handy: Spieler sitzen mit dem Handy am Tisch (Mock 2026-11-09-handy.html, Plan 2026-11-09-handy-layout). */
 @media (max-width: 700px) {
   .kopf {
@@ -1100,77 +1089,6 @@ button.schalter {
 
   textarea {
     height: 96px;
-  }
-
-  .rang-leiste-rahmen {
-    display: block;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-  }
-
-  button.rang-leiste {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 48px;
-    border: 0;
-    border-bottom: 1px solid var(--linie);
-    border-radius: 0;
-    background: var(--knopf);
-    padding: 0 16px;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  button.rang-leiste.offen {
-    border-bottom-color: var(--gold);
-  }
-
-  .rang-leiste .platz-nr {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: var(--gold-schrift);
-    font-weight: 800;
-  }
-
-  .rang-leiste .chips {
-    color: var(--gold);
-    font-size: 18px;
-    font-weight: 800;
-  }
-
-  .rang-leiste .auf {
-    margin-left: auto;
-    color: var(--matt);
-    font-weight: 400;
-  }
-
-  .rang-panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    max-height: calc(100dvh - 60px);
-    overflow-y: auto;
-    border-bottom: 1px solid var(--gold);
-    box-shadow: 0 14px 30px rgb(0 0 0 / 50%);
-  }
-
-  .rang-panel .karte {
-    border: 0;
-    border-radius: 0;
-  }
-
-  /* Die Rangliste daneben ersetzt auf dem Handy die Leiste oben. */
-  .spieler-runde > aside {
-    display: none;
   }
 
   /* Größerer Griff und Trefferfläche für den Daumen. */

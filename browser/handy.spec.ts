@@ -103,14 +103,15 @@ test("Runde: Leiste zeigt Platz und Chips, Einsatz und Antwort per Daumen", asyn
   const { quizMaster, sophie } = await raumMitSpielern(browser);
   await quizMaster.getByRole("button", { name: "Partie starten" }).click();
 
-  const leiste = sophie.locator(".rang-leiste");
+  const leiste = sophie.getByRole("banner");
   await expect(leiste).toContainText("Platz 1 von 2");
   await expect(leiste).toContainText("100");
   const rangliste = sophie.getByRole("button", { name: /Rangliste/ });
   await rangliste.click();
-  await expect(sophie.getByLabel("Rangliste")).toContainText("Tim");
-  await rangliste.click();
-  await expect(sophie.getByLabel("Rangliste")).toBeHidden();
+  const dialog = sophie.getByRole("dialog", { name: "Rangliste" });
+  await expect(dialog).toContainText("Tim");
+  await dialog.getByRole("button", { name: "Zurück zur Einsatzwahl" }).click();
+  await expect(dialog).toBeHidden();
 
   await sophie.getByRole("button", { name: "50", exact: true }).click();
   const setzen = sophie.getByRole("button", { name: "50 Chips setzen" });
