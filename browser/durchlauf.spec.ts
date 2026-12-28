@@ -318,7 +318,9 @@ test.describe("ohne Konto", () => {
     await expect(rangliste).toContainText("Platz 1 von 8");
     await rangliste.click();
     const dialog = sophie.getByRole("dialog", { name: "Rangliste" });
-    await expect(dialog.getByText("Linus")).toBeVisible();
+    const letzter = dialog.getByText("Linus");
+    await letzter.scrollIntoViewIfNeeded();
+    await expect(letzter).toBeInViewport({ ratio: 1 });
     await dialog
       .getByRole("button", { name: "Zurück zur Einsatzwahl" })
       .click();
