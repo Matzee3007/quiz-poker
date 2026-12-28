@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ChipStapel from "./ChipStapel.svelte";
+  import { START_CHIPS } from "../regeln/chips";
   import { meldungFuer } from "../meldungen";
   import { fehlercodeLesen, raumEroeffnen } from "../raumEroeffnen";
   import { istGueltigerRaumcode } from "../regeln/raumcode";
@@ -78,105 +78,30 @@
   }
 </script>
 
-<main class="seite stapel">
-  {#if !raumcode}
-    <section class="spielidee tisch">
-      <h1>Setze deine Chips auf dein Wissen.</h1>
-      <p>
-        Alle starten mit 100 Chips und setzen, sobald die Kategorie feststeht.
-        Erst danach kommt die Frage. Richtig bringt den Einsatz dazu, falsch
-        kostet ihn. Am Ende gewinnt, wer die meisten Chips hat.
-      </p>
-      <!-- Chip-Stapel als Deko (Mock 2026-11-17-startseite.html, Variante D) -->
-      <span class="deko links">
-        <ChipStapel farbe="gold" anzahl={7} breite={64} />
-        <ChipStapel farbe="rot" anzahl={4} breite={54} />
-      </span>
-      <span class="deko rechts">
-        <ChipStapel farbe="gruen" anzahl={3} breite={54} />
-        <ChipStapel farbe="weiss" anzahl={6} breite={64} />
-      </span>
-    </section>
-  {/if}
+<main class="pult start">
   {#if meldung}
     <p class="hinweis">{meldung}</p>
   {/if}
   {#if fehler}
     <p class="hinweis fehler" role="alert">{fehler}</p>
   {/if}
-
-  <div class={raumcode ? "stapel" : "zwei-spalten"}>
+  <section class="pult-tisch" class:einladung={raumcode}>
     {#if !raumcode}
-      <section class="karte stapel">
-        <h2>Spielraum eröffnen</h2>
-        <p class="matt">
-          Du leitest die Partie als Quiz-Master und spielst nicht mit.
+      <div class="spielidee">
+        <h1>Setze deine Chips auf dein Wissen.</h1>
+        <p>
+          Du startest mit {START_CHIPS} Chips. Sobald du die Kategorie kennst, setzt
+          du deinen Einsatz. Erst dann kommt die Frage.
         </p>
-        <!-- Ohne Konto drei Wege nebeneinander, mit Konto vier im Raster 2×2: oben fertige Quizze, unten eigene. -->
-        <div class="wege chip-wege" class:drei={!angemeldet}>
-          <div class="weg erster">
-            <span class="weg-chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-            </span>
-            <button class="haupt" disabled={eroeffnetGerade} onclick={eroeffnen}
-              >Beispiel-Quiz spielen</button
-            >
-            <p class="matt klein">Sofort los mit dem fest eingebauten Quiz.</p>
-          </div>
-          <div class="weg">
-            <span class="weg-chip gruen" aria-hidden="true">
-              <svg viewBox="0 0 24 24"
-                ><path
-                  d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.2 6.6L12 17.4l-5.8 3.2 1.2-6.6L2.5 9.4l6.6-.8z"
-                /></svg
-              >
-            </span>
-            <button disabled={eroeffnetGerade} onclick={onSammlung}
-              >Öffentliche Quizze</button
-            >
-            <p class="matt klein">
-              Fertige Quizze anderer Quiz-Master spielen, ohne Konto.
-            </p>
-          </div>
-          {#if angemeldet}
-            <div class="weg">
-              <span class="weg-chip weiss" aria-hidden="true">
-                <svg viewBox="0 0 24 24"
-                  ><path d="M6 3h12v18l-6-4.2L6 21z" /></svg
-                >
-              </span>
-              <button disabled={eroeffnetGerade} onclick={onMeineQuizze}
-                >Meine Quizze</button
-              >
-              <p class="matt klein">
-                Gespeicherte Quizze spielen oder weiterschreiben.
-              </p>
-            </div>
-          {/if}
-          <div class="weg">
-            <span class="weg-chip rot" aria-hidden="true">
-              <svg viewBox="0 0 24 24"
-                ><path
-                  d="M4 17.3V20h2.7L17.6 9.1l-2.7-2.7zM19.7 7a1 1 0 000-1.4l-1.3-1.3a1 1 0 00-1.4 0l-1.1 1.1 2.7 2.7z"
-                /></svg
-              >
-            </span>
-            <button disabled={eroeffnetGerade} onclick={onEditor}
-              >{angemeldet
-                ? "Einmal-Quiz erstellen"
-                : "Eigenes Quiz erstellen"}</button
-            >
-            <p class="matt klein">
-              Kategorien und Fragen selbst schreiben, ohne Konto. Das
-              Einmal-Quiz gilt nur für diesen Spielraum.
-            </p>
-          </div>
+        <div class="stapelchips" aria-hidden="true">
+          <span class="pokerchip">10</span>
+          <span class="pokerchip gruen">25</span>
+          <span class="pokerchip gold">50</span>
         </div>
-      </section>
+      </div>
     {/if}
-
     <form
-      class="karte stapel beitreten"
+      class="beitreten"
       onsubmit={(ereignis) => {
         ereignis.preventDefault();
         void namensAnfrage("spieler");
@@ -217,5 +142,24 @@
         {/if}
       </div>
     </form>
-  </div>
+  </section>
+  {#if !raumcode}
+    <section class="spielwege">
+      <h2>Spielraum eröffnen</h2>
+      <button class="text" disabled={eroeffnetGerade} onclick={eroeffnen}
+        >Beispiel-Quiz spielen</button
+      >
+      <button class="text" disabled={eroeffnetGerade} onclick={onSammlung}
+        >Öffentliche Quizze</button
+      >
+      {#if angemeldet}
+        <button class="text" disabled={eroeffnetGerade} onclick={onMeineQuizze}
+          >Meine Quizze</button
+        >
+      {/if}
+      <button class="text" disabled={eroeffnetGerade} onclick={onEditor}>
+        {angemeldet ? "Einmal-Quiz erstellen" : "Eigenes Quiz erstellen"}
+      </button>
+    </section>
+  {/if}
 </main>

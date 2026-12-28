@@ -277,7 +277,7 @@ test.describe("ohne Konto", () => {
     await expect(page.getByText("Beispiel-Quiz")).toBeVisible();
   });
 
-  test("Desktop zeigt die Rangliste daneben, keine Leiste", async ({
+  test("Desktop: Rangliste mit acht Spielern lässt die Einsatzwahl stehen", async ({
     page,
     browser,
   }) => {
@@ -286,11 +286,25 @@ test.describe("ohne Konto", () => {
     await raumcodeSichtbar(page);
     const raumcode = new URL(page.url()).pathname.split("/").at(-1)!;
     const spieler: Page[] = [];
-    for (const name of ["Sophie", "Tim"]) {
+    for (const name of [
+      "Sophie",
+      "Tim",
+      "Mia",
+      "Lena",
+      "Leo",
+      "Noah",
+      "Ella",
+      "Linus",
+    ]) {
       const kontext = await browser.newContext();
       kontexte.push(kontext);
       const seite = await kontext.newPage();
-      await seite.goto(`/raum/${raumcode}`);
+      if (name === "Sophie") {
+        await seite.goto("/");
+        await seite.getByLabel("Raumcode").fill(raumcode);
+      } else {
+        await seite.goto(`/raum/${raumcode}`);
+      }
       await seite.getByLabel("Dein Name").fill(name);
       await seite.getByRole("button", { name: "Beitreten" }).click();
       await expect(seite.locator(".raumcode")).toHaveText(raumcode);
@@ -298,8 +312,22 @@ test.describe("ohne Konto", () => {
     }
     await page.getByRole("button", { name: "Partie starten" }).click();
 
-    await expect(spieler[0].locator("aside")).toContainText("Tim");
-    await expect(spieler[0].locator(".rang-leiste")).toBeHidden();
+    const sophie = spieler[0];
+    await sophie.getByRole("button", { name: "25", exact: true }).click();
+    const rangliste = sophie.getByRole("button", { name: /Rangliste/ });
+    await expect(rangliste).toContainText("Platz 1 von 8");
+    await rangliste.click();
+    const dialog = sophie.getByRole("dialog", { name: "Rangliste" });
+    const letzter = dialog.getByText("Linus");
+    await letzter.scrollIntoViewIfNeeded();
+    await expect(letzter).toBeInViewport({ ratio: 1 });
+    await dialog
+      .getByRole("button", { name: "Zurück zur Einsatzwahl" })
+      .click();
+    await expect(dialog).toBeHidden();
+    await expect(
+      sophie.getByRole("button", { name: "25 Chips setzen" }),
+    ).toBeVisible();
   });
 
   test("Einmal-Quiz eröffnet einen Spielraum", async ({ page }) => {

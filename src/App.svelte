@@ -12,6 +12,7 @@
   import Registrieren from "./ansichten/Registrieren.svelte";
   import RueckkehrHinweise from "./ansichten/RueckkehrHinweise.svelte";
   import Sammlung from "./ansichten/Sammlung.svelte";
+  import RanglisteLeiste from "./ansichten/RanglisteLeiste.svelte";
   import SpielerRunde from "./ansichten/SpielerRunde.svelte";
   import Start from "./ansichten/Start.svelte";
   import Warten from "./ansichten/Warten.svelte";
@@ -249,6 +250,15 @@
     }
   }
 
+  const aufStartseite = $derived(
+    !kontoPfad && !quizId && !imEditor && (!raumcode || !token),
+  );
+  const spielerrunde = $derived(
+    verbindung?.ansicht?.rolle === "spieler" &&
+      ["einsatz", "antworten", "auswertung"].includes(verbindung.ansicht.phase)
+      ? verbindung.ansicht
+      : null,
+  );
   const SCHRITTE = [
     ["einsatz", "Einsatz"],
     ["antworten", "Antwort"],
@@ -259,8 +269,23 @@
 
 <svelte:window onpopstate={zurueckImBrowser} />
 
-<header class="kopf">
-  <span class="logo">Quiz-Poker</span>
+<header class="kopf" class:pult-kopf={aufStartseite || spielerrunde}>
+  <span class="logo"
+    >{#if aufStartseite || spielerrunde}<span aria-hidden="true">♠</span>
+    {/if}Quiz-Poker</span
+  >
+  {#if aufStartseite}
+    <details class="spielregeln">
+      <summary>Spielregeln</summary>
+      <p>
+        Der Quiz-Master leitet die Partie und spielt selbst nicht mit. Alle
+        starten mit 100 Chips. Nach der Kategorie setzt du deine Chips. Erst
+        dann siehst du die Frage. Bei einer richtigen Antwort gewinnst du deinen
+        Einsatz dazu, bei einer falschen verlierst du ihn. Wer am Ende die
+        meisten Chips hat, gewinnt.
+      </p>
+    </details>
+  {/if}
   {#if imEditor}
     <span class="matt rest">Einmal-Quiz erstellen, ohne Konto</span>
   {/if}
@@ -295,36 +320,40 @@
         <button class="text" onclick={() => zu("/quizze")}>Meine Quizze</button>
         <button class="text" onclick={() => zu("/konto")}>Konto</button>
       {:else if !kontoLaedt}
-        <span>Spielen geht ohne Konto</span>
         <button class="text" onclick={() => zu("/anmelden")}>Anmelden</button>
       {/if}
     </div>
   {/if}
-  {#if raumcode && token}
-    <span class="matt">Spielraum <strong>{raumcode}</strong></span>
-  {/if}
-  {#if verbindung?.ansicht?.kategorie}
-    <span class="matt">
-      Kategorie <strong>{verbindung.ansicht.kategorie}</strong> · Runde
-      <strong
-        >{verbindung.ansicht.rundeInKategorie} von {verbindung.ansicht
-          .rundenInKategorie}</strong
-      >
-    </span>
-  {/if}
-  {#if verbindung?.ansicht}
-    <div class="rest">
-      {#each SCHRITTE as [phase, name] (phase)}
-        <span class="schritt" class:an={verbindung.ansicht.phase === phase}
-          >{name}</span
+  {#if spielerrunde}
+    <span class="runde">Runde {spielerrunde.rundeNummer}</span>
+    <RanglisteLeiste ansicht={spielerrunde} />
+  {:else}
+    {#if raumcode && token}
+      <span class="matt">Spielraum <strong>{raumcode}</strong></span>
+    {/if}
+    {#if verbindung?.ansicht?.kategorie}
+      <span class="matt">
+        Kategorie <strong>{verbindung.ansicht.kategorie}</strong> · Runde
+        <strong
+          >{verbindung.ansicht.rundeInKategorie} von {verbindung.ansicht
+            .rundenInKategorie}</strong
         >
-      {/each}
-      <strong
-        >{verbindung.ansicht.rolle === "quiz-master"
-          ? "Quiz-Master"
-          : "Spieler"}</strong
-      >
-    </div>
+      </span>
+    {/if}
+    {#if verbindung?.ansicht}
+      <div class="rest">
+        {#each SCHRITTE as [phase, name] (phase)}
+          <span class="schritt" class:an={verbindung.ansicht.phase === phase}
+            >{name}</span
+          >
+        {/each}
+        <strong
+          >{verbindung.ansicht.rolle === "quiz-master"
+            ? "Quiz-Master"
+            : "Spieler"}</strong
+        >
+      </div>
+    {/if}
   {/if}
 </header>
 

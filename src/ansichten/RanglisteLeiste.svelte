@@ -1,38 +1,30 @@
 <script lang="ts">
-  import { platzVon, type SpielerZeile } from "../regeln/ansicht";
+  import { platzVon, type SpielerAnsicht } from "../regeln/ansicht";
   import Rangliste from "./Rangliste.svelte";
 
-  interface Props {
-    spieler: SpielerZeile[];
-    ichId: string;
-  }
-
-  let { spieler, ichId }: Props = $props();
-
-  let offen = $state(false);
+  let { ansicht }: { ansicht: SpielerAnsicht } = $props();
+  let dialog: HTMLDialogElement;
   const chips = $derived(
-    spieler.find((zeile) => zeile.id === ichId)?.chips ?? 0,
+    ansicht.spieler.find((zeile) => zeile.id === ansicht.ichId)?.chips ?? 0,
   );
-  const platz = $derived(platzVon(spieler, chips));
+  const platz = $derived(platzVon(ansicht.spieler, chips));
 </script>
 
-<!-- Nur auf dem Handy sichtbar (stil.css), am Desktop steht die Rangliste daneben. -->
-<div class="rang-leiste-rahmen">
-  <button
-    class="rang-leiste"
-    class:offen
-    aria-expanded={offen}
-    onclick={() => (offen = !offen)}
-  >
-    <span class="platz-nr">{platz}.</span>
-    <span>Platz {platz} von {spieler.length}</span>
-    <span class="chips">{chips}</span>
-    <span class="matt">Chips</span>
-    <span class="auf">Rangliste {offen ? "▴" : "▾"}</span>
+<div class="rang-leiste">
+  <strong>{chips} Chips</strong>
+  <button aria-haspopup="dialog" onclick={() => dialog.showModal()}>
+    <span>Platz {platz} von {ansicht.spieler.length}</span> Rangliste
   </button>
-  {#if offen}
-    <div class="rang-panel" aria-label="Rangliste" role="region">
-      <Rangliste {spieler} {ichId} />
-    </div>
-  {/if}
 </div>
+<dialog bind:this={dialog} class="rang-dialog" aria-label="Rangliste">
+  <Rangliste
+    spieler={ansicht.spieler}
+    ichId={ansicht.ichId}
+    phase={ansicht.phase}
+  />
+  <button class="haupt" onclick={() => dialog.close()}>
+    {ansicht.phase === "einsatz"
+      ? "Zurück zur Einsatzwahl"
+      : "Zurück zur Runde"}
+  </button>
+</dialog>

@@ -90,6 +90,10 @@ test("Startseite, Beitreten und Warten passen auf 375 px", async ({
   const eroeffnen = await start
     .getByRole("heading", { name: "Spielraum eröffnen" })
     .boundingBox();
+  const spielidee = await start
+    .getByRole("heading", { name: /Setze deine Chips/ })
+    .boundingBox();
+  expect(beitreten!.y).toBeLessThan(spielidee!.y);
   expect(beitreten!.y).toBeLessThan(eroeffnen!.y);
 });
 
@@ -99,37 +103,51 @@ test("Runde: Leiste zeigt Platz und Chips, Einsatz und Antwort per Daumen", asyn
   const { quizMaster, sophie } = await raumMitSpielern(browser);
   await quizMaster.getByRole("button", { name: "Partie starten" }).click();
 
-  const leiste = sophie.locator(".rang-leiste");
+  const leiste = sophie.getByRole("banner");
   await expect(leiste).toContainText("Platz 1 von 2");
   await expect(leiste).toContainText("100");
   const rangliste = sophie.getByRole("button", { name: /Rangliste/ });
   await rangliste.click();
-  await expect(sophie.getByLabel("Rangliste")).toContainText("Tim");
-  await rangliste.click();
-  await expect(sophie.getByLabel("Rangliste")).toBeHidden();
+  const dialog = sophie.getByRole("dialog", { name: "Rangliste" });
+  await expect(dialog).toContainText("Tim");
+  await dialog.getByRole("button", { name: "Zurück zur Einsatzwahl" }).click();
+  await expect(dialog).toBeHidden();
 
-  const setzen = sophie.getByRole("button", { name: "Einsatz setzen" });
+  await sophie.getByRole("button", { name: "50", exact: true }).click();
+  const setzen = sophie.getByRole("button", { name: "50 Chips setzen" });
   expect((await setzen.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await setzen.click();
   await expect(
     sophie.getByRole("button", { name: "Einsatz ändern" }),
   ).toBeVisible();
+  await sophie.getByRole("button", { name: "Einsatz ändern" }).click();
+  await sophie.getByRole("button", { name: "10", exact: true }).click();
+  await sophie.getByRole("button", { name: "10 Chips setzen" }).click();
+  await expect(sophie.getByText("10 Chips gesetzt")).toBeVisible();
+  await sophie.reload();
+  await expect(sophie.getByText("10 Chips gesetzt")).toBeVisible();
+  await sophie.getByRole("button", { name: "Einsatz ändern" }).click();
+  await sophie.getByRole("button", { name: "25", exact: true }).click();
   await ohneSeitlichesScrollen(sophie);
 
   await quizMaster.getByRole("button", { name: "Frage zeigen" }).click();
   await expect(sophie.getByText("Hauptstadt")).toBeVisible();
+  await expect(sophie.getByText("Dein Einsatz: 10 Chips")).toBeVisible();
   // Musterlösung der ersten Frage im Beispiel-Quiz, erst in der Auflösung sichtbar
   await expect(sophie.locator("body")).not.toContainText("Canberra");
   await sophie.getByLabel(/Deine Antwort/).fill("Sydney");
   await sophie.getByRole("button", { name: "Bereit" }).click();
   await expect(sophie.getByText("Deine Antwort:")).toBeVisible();
+  await sophie.reload();
+  await sophie.getByRole("button", { name: "Bereit lösen und ändern" }).click();
+  await expect(sophie.getByLabel(/Deine Antwort/)).toHaveValue("Sydney");
   await ohneSeitlichesScrollen(sophie);
 });
 
 test("Auflösung und Ende passen auf 375 px", async ({ browser }) => {
   const { quizMaster, sophie } = await raumMitSpielern(browser, einFrageQuiz);
   await quizMaster.getByRole("button", { name: "Partie starten" }).click();
-  await sophie.getByRole("button", { name: "Einsatz setzen" }).click();
+  await sophie.getByRole("button", { name: "10 Chips setzen" }).click();
   await quizMaster.getByRole("button", { name: "Frage zeigen" }).click();
   await sophie.getByLabel(/Deine Antwort/).fill("42");
   await sophie.getByRole("button", { name: "Bereit" }).click();
