@@ -1,30 +1,33 @@
 ---
 titel: Nächste Session
 status: aktiv
-erstellt: 2026-11-17
+erstellt: 2026-12-28
 tags: [session, übergabe]
 ---
 
 # Nächste Session
 
-Stand vom 2026-11-17. Gehört zu [[projects/quiz-poker/docs/Projektvision|Projektvision]], letztes Journal: [[projects/quiz-poker/docs/journal/Lernjournal Phase 4 - Startseite als Spieltisch|Lernjournal Phase 4 - Startseite als Spieltisch]].
+Stand vom 2026-12-28. Gehört zu [[projects/quiz-poker/docs/Projektvision|Projektvision]], letztes Journal: [[projects/quiz-poker/docs/journal/Lernjournal Phase 4 - Spieltisch und Rangliste|Lernjournal Phase 4 - Spieltisch und Rangliste]].
 
 ## Stand bei Sessionende
 
-- **Branch:** `main` (nach dem Merge von PR #37)
-- **Offene PRs:** keine
+- **Branch:** `main` (nach dem Merge von PR #45)
+- **Offene PRs:** #44 Spieltisch für Startseite und Spielerrunde
 - **Nicht committet:** nichts
 
 ## Vor dem Start
 
-1. Claude Code im Projektordner starten, damit die Projekt-`CLAUDE.md` geladen wird:
+1. Codex im Projektordner starten. Für die Durchsicht von PR #44 den Arbeitszweig öffnen:
 
    ```bash
    cd ~/claude-ecosystem/projects/quiz-poker
-   claude
+   git switch feature/spieler-pult
    ```
 
 ## Wartet auf dich
+
+- [ ] Gemeinsame Code-Durchsicht von [PR #44](https://github.com/Matzee3007/quiz-poker/pull/44) (blockiert: Merge von #44). GitHub meldet erfolgreiche Prüfung und keine Konflikte. Nach `npm run check` mit `/review` gegen `main` prüfen, Funde besprechen und erst danach übernehmen.
+- [ ] Auf dem iPhone die Antwort mit eingeblendeter Tastatur prüfen (blockiert: nichts). Erwartet: Eingabefeld und „Bereit“ bleiben erreichbar.
 
 - [ ] Alte Einladungs- und Passwort-Links neu verschicken (blockiert: nichts). Seit 2026-12-01 läuft quiz-poker unter
   `https://quiz-poker.matzee3007.workers.dev` (PR #39), Links auf `quiz-poker.quiz-poker.workers.dev` sind tot.
@@ -37,28 +40,17 @@ Stand vom 2026-11-17. Gehört zu [[projects/quiz-poker/docs/Projektvision|Projek
 
 ## Womit es weitergeht
 
-**Phase 4 – Spieleabend läuft.** Erledigt sind die Absicherung des Betriebs (PR #31,
-[[projects/quiz-poker/docs/adr/0009-sicherungen-und-loeschfristen|ADR 0009]]) und das Handy-Layout für Spieler (PR #32,
-[[projects/quiz-poker/docs/plaene/2026-11-09-handy-layout|Plan]], [[projects/quiz-poker/docs/adr/0010-webkit-fuer-handy-durchlauf|ADR 0010]]).
-Seit 2026-11-17 ist die Startseite ein Spieltisch mit Chips (PR #35, Mock `docs/mocks/2026-11-17-startseite.html`,
-Variante D). Alles ist online (Version `baa8224a`), auf dem iPhone abgenommen.
+**Phase 4 – Spieleabend läuft.** Auf `main` ist die Startseite aus PR #35. Der neue Spieltisch für Start und Spielerrunde liegt in PR #44. Siehe das letzte Lernjournal und den Plan `docs/plaene/2026-12-28-spieler-pult.md` im Arbeitszweig.
 
-**Claude fragt zuerst, ob der Spieleabend schon stattgefunden hat.**
+Zuerst PR #44 durchsehen. Die Beispielrunde passte im lokalen Browser bei 1920 × 1080, 1280 × 720 und 390 × 844 ohne Scrollen. Der Planprüfer fand zwei Abweichungen vom Entwurf. Die Kopfzeile zeigt die laufende Runde ohne Gesamtzahl und der Schriftzug führt nicht zur Startseite. Der verschärfte Ranglistentest prüft den letzten Eintrag im sichtbaren Bereich und bestand. Die Rangliste ist für maximal acht Spieler ausgelegt.
 
-1. **Hat er stattgefunden:** Beobachtungen auswerten und für den Feinschliff sammeln. Danach entscheidet der
-   Entwickler, was gebaut wird. Vorher mit `plan-schreiben` einen Plan schreiben.
-2. **Noch nicht:** Vorbereitung anbieten, z. B. ein eigenes Quiz anlegen. Oder einen Restpunkt unten angehen.
-
-Anstehende Entscheidungen (aus dem Journal vom 2026-11-17, „ungefragt“): Symbol für „Meine Quizze“ ist ein Lesezeichen;
-neue Klassen `tisch`, `chip-wege`, `weg-chip` statt die geteilten Klassen zu ändern. Kurz bestätigen oder umdrehen.
+Danach klären, ob der Spieleabend schon stattgefunden hat. Beobachtungen für den Feinschliff sammeln oder ein eigenes Quiz vorbereiten.
 
 Offene Hinweise:
 
-- Die Startseite mit Anmeldung (4 Wege im Raster 2 × 2) ist nicht im Browser angesehen.
-- Ansichten des Quiz-Masters, Editor und Konto sind am Handy nicht angepasst (bewusst außerhalb des Plans).
-- Die Rangliste mit mehr als 10 Spielern am Handy ist nicht im Browser gesehen. Das Panel scrollt laut CSS selbst.
-- `worker/auth.test.ts` lief einmal in den Timeout von 5 Sekunden, beim zweiten Lauf grün. Tritt das wieder auf,
-  mit `fehler-diagnose` eingrenzen.
+- Die Ansichten des Quiz-Masters, Editor und Konto sind am Handy noch nicht angepasst.
+- Die Startseite mit Anmeldung auf dem neuen Spieltisch visuell prüfen.
+- `worker/auth.test.ts` lief früher einmal in den Timeout von 5 Sekunden. Tritt das wieder auf, mit `fehler-diagnose` eingrenzen.
 - `RanglisteLeiste.svelte` sucht die eigene Zeile ein zweites Mal (Review-Fund 10, bewusst gelassen).
 
 Restpunkte als Vorschläge:
